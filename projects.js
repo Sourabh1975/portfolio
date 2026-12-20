@@ -1,5 +1,5 @@
 const GITHUB_USER='Sourabh1975';
-const PROJECT_GRID=document.querySelector('#s-projects .proj-grid');
+const PROJECT_GRID=document.querySelector('#projects .proj-grid');
 const FEATURED_PROJECTS=[
   'catalogue-creator',
   'hos-work-management'
@@ -19,13 +19,11 @@ const EXCLUDED_PROJECTS=new Set([
 const PROJECT_COPY={
   'catalogue-creator':{
     title:'Product Catalogue Creator',
-    summary:'A JavaScript product-catalogue tool that shows my ability to turn messy product information into structured, presentable, usable output.',
-    impact:['Business catalogue','Live demo','JavaScript UI']
+    summary:'Turn product details and images into a catalogue ready for PDF export.',
   },
   'hos-work-management':{
     title:'HOS Work Management Prototype',
-    summary:'A workflow prototype for admin and employee operations, showing how I think about task assignment, visibility, accountability, and status tracking.',
-    impact:['Operations workflow','Admin flow','Live prototype']
+    summary:'Assign tasks and track progress across manager and employee views.',
   }
 };
 
@@ -49,34 +47,20 @@ function projectLiveUrl(repo){
   return '';
 }
 
-function renderProjectCard(repo,index){
+function renderProjectCard(repo){
   const liveUrl=projectLiveUrl(repo);
   const copy=PROJECT_COPY[repo.name]||{};
-  const tools=[repo.language,...(repo.topics||[])].filter(Boolean).slice(0,6);
-  const updated=new Date(repo.updated_at).toLocaleDateString('en-IN',{month:'short',year:'numeric'});
-  const badge=liveUrl?'LIVE DEMO':'SOURCE REPO';
-  const badgeClass=liveUrl?'legend':'epic';
-  const desc=copy.summary||repo.description||'GitHub project by Sourabh Singh. Open the repository to explore the source code, setup details, and proof behind the build.';
-  const safeName=escapeHtml(copy.title||cleanProjectName(repo.name));
-  const safeDesc=escapeHtml(desc);
-  const impact=copy.impact||[repo.language||'Source available'];
-  const toolHtml=tools.length?tools.map(t=>`<span class="ptool">${escapeHtml(String(t).toUpperCase())}</span>`).join(''):'<span class="ptool">GITHUB</span>';
-  const previewHtml=liveUrl?`<div class="proj-preview"><iframe src="${liveUrl}" loading="lazy" title="${escapeHtml(repo.name)} live preview"></iframe></div>`:'';
+  const desc=copy.summary||repo.description||repo.language||'';
   return `
-    <div class="proj-card" onclick="window.open('${liveUrl||repo.html_url}','_blank','noopener')">
-      <div class="proj-top"><span class="proj-badge ${badgeClass}">${badge}</span><span class="proj-num">${String(index+1+websites.length).padStart(3,'0')}</span></div>
-      <div class="proj-body">
-        <div class="proj-name">${safeName}</div>
-        <div class="proj-desc">${safeDesc}</div>
-        <div class="proj-metrics">${impact.slice(0,3).map(item=>`<span class="proj-metric">${escapeHtml(item)}</span>`).join('')}<span class="proj-metric">Updated ${updated}</span></div>
-        <div class="proj-tools-row">${toolHtml}</div>
-        ${previewHtml}
-        <div class="proj-actions">
-          <a class="proj-link" href="${repo.html_url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">GITHUB</a>
-          ${liveUrl?`<a class="proj-link live" href="${liveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">LIVE DEMO</a>`:''}
-        </div>
+    <article class="project">
+      ${liveUrl?`<div class="proj-preview"><iframe src="${escapeHtml(liveUrl)}" loading="lazy" title="${escapeHtml(repo.name)} preview" tabindex="-1"></iframe><a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(repo.name)}"></a></div>`:''}
+      <h3>${escapeHtml(copy.title||cleanProjectName(repo.name))}</h3>
+      <p>${escapeHtml(desc)}</p>
+      <div class="actions">
+        ${liveUrl?`<a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener">Live demo ↗</a>`:''}
+        <a href="${repo.html_url}" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </div>`;
+    </article>`;
 }
 
 const websites=[
@@ -85,12 +69,11 @@ const websites=[
   ['Freedom of Style','https://freedomofstyle.co/']
 ];
 
-document.querySelector('#s-projects .site-showcase').innerHTML=websites.map(([name,url],i)=>`
+document.querySelector('#projects .site-showcase').innerHTML=websites.map(([name,url],i)=>`
   <a class="proj-card site-card" href="${url}" target="_blank" rel="noopener">
-    <span class="work-meta">LIVE WEBSITE <span>0${i+1} ↗</span></span>
-    <strong class="proj-name">${name}</strong>
-    <span class="site-domain">${new URL(url).hostname.replace(/^www\./,'')}</span>
-    <span class="site-preview"><img src="assets/${new URL(url).hostname}.jpg" alt="${name} homepage preview" loading="lazy"></span>
+    <span class="site-preview"><img src="assets/${new URL(url).hostname}.jpg" alt="${name} homepage" loading="lazy"></span>
+    <h3>${name} <span>↗</span></h3>
+    <small>${['Ethnic wear','Skincare','Fashion'][i]} · E-commerce</small>
   </a>`).join('');
 
 async function loadGitHubProjects(){

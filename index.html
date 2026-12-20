@@ -9,23 +9,15 @@
 </head>
 <body>
 
-<canvas id="canvas-bg"></canvas>
-
-<nav>
-  <div class="nav-logo">S.SINGH</div>
-  <div class="nav-links" id="navLinks">
-    <div class="nav-link active" onclick="go('home')">HOME</div>
-    <div class="nav-link" onclick="go('building')">DIRECTION</div>
-    <div class="nav-link" onclick="go('services')">CAPABILITIES</div>
-    <div class="nav-link" onclick="go('production')">REAL WORK</div>
-    <div class="nav-link" onclick="go('projects')">PROOF</div>
-    <div class="nav-link" onclick="go('awards')">MINDSET</div>
-    <div class="nav-link" onclick="go('journey')">ABOUT</div>
-    <div class="nav-link" onclick="go('contact')">CONTACT</div>
-  </div>
-  <div class="mobile-actions">
-    <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Sourabh Singh home">SS<span>.</span></a>
+    <nav id="menu">
+      <a href="#projects">Work</a>
+      <a href="#journey">Experience</a>
+      <a href="#services">Expertise</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
         <span class="theme-icon theme-icon-moon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"></path>
@@ -45,419 +37,77 @@
           </svg>
         </span>
       </button>
-      <div class="nav-status"><div class="pulse-dot"></div>PERSONAL PROFILE</div>
-    </div>
-    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </div>
+    <a class="talk" href="#contact">Get in touch ↗</a>
+    <button class="menu" aria-expanded="false" aria-controls="menu">Menu</button>
   </div>
-</nav>
-
-<!-- HOME -->
-<section id="s-home" class="active">
-  <div class="hero-shell">
-    <div class="hero-copy">
-      <div class="hero-eyebrow">&gt; SOFTWARE DEVELOPER · BUILDER · PROBLEM SOLVER</div>
-      <h1 class="hero-name">SOURABH<br>SINGH</h1>
-      <div class="hero-role">Software developer building practical systems across <span>web, automation, data, AI, and e-commerce</span></div>
-    </div>
-    <div class="profile-panel">
-      <div class="profile-stage">
-        <div class="portrait-frame">
-          <div class="profile-photo-wrap" id="profilePhotoWrap">
-            <img id="profilePhoto" src="" alt="Sourabh Singh profile photo">
-            <div class="profile-initials">SS</div>
-          </div>
-        </div>
-      </div>
-      <div class="profile-signature">
-        <strong>Sourabh Singh</strong>
-        <span>Software Developer</span>
+</header>
+<main class="wrap">
+  <section id="home">
+    <div class="intro">
+      <div class="kicker">Software developer</div>
+      <h1>Sourabh<br><em>Singh</em><span>.</span></h1>
+      <p>I build online stores and the tools behind them, from product catalogues to automated workflows. Currently at <a href="https://www.brownanatomy.com/">Brown Anatomy</a>.</p>
+      <div class="actions">
+        <a class="primary" href="#projects">View my work <span>↓</span></a>
+        <a href="https://github.com/Sourabh1975" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/sourabh-singh-95145221b" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
-    <div class="hero-after">
-      <p class="hero-summary">I turn unclear problems into working digital systems. This portfolio brings together the work I have built, managed, learned from, and improved across real projects, production environments, and personal experiments.</p>
-      <div class="hero-tags">
-        <span class="hero-tag hot">Python</span>
-        <span class="hero-tag hot">Machine Learning</span>
-        <span class="hero-tag hot">Power BI</span>
-        <span class="hero-tag">Tableau</span>
-        <span class="hero-tag">n8n · Make</span>
-        <span class="hero-tag">SQL · APIs</span>
-        <span class="hero-tag">Execution Mindset</span>
-      </div>
-      <div class="hero-stats-row">
-        <div class="hstat"><div class="hstat-val">15+</div><div class="hstat-lbl">WEBSITES BUILT</div></div>
-        <div class="hstat"><div class="hstat-val">20h</div><div class="hstat-lbl">WORKFLOW SAVED</div></div>
-        <div class="hstat"><div class="hstat-val">5</div><div class="hstat-lbl">LIVE PROOFS</div></div>
-        <div class="hstat"><div class="hstat-val">4</div><div class="hstat-lbl">CORE AREAS</div></div>
-      </div>
-      <div class="hero-cta">
-        <button class="btn btn-glow" onclick="go('building')">WHAT I'M BUILDING</button>
-        <button class="btn btn-outline" onclick="go('projects')">VIEW PROOF</button>
-        <button class="btn btn-outline" onclick="go('journey')">MY JOURNEY</button>
-      </div>
+    <figure>
+      <img src="assets/profile-photo.png" alt="Sourabh Singh" width="1086" height="1448">
+      <figcaption><span>Dehradun, India</span><span id="time"></span></figcaption>
+    </figure>
+  </section>
+  <section id="projects">
+    <div class="heading"><h2>Selected <em>work</em></h2><a href="projects.html">All projects ↗</a></div>
+    <div class="site-showcase"></div>
+    <div class="proj-grid"><p>Loading projects…</p></div>
+    <div class="more"><a class="primary" href="projects.html">View more projects <span>→</span></a></div>
+  </section>
+  <section id="journey" class="split">
+    <h2>Experience</h2>
+    <div>
+      <article><small>March 2026 — Present</small><h3>Brown Anatomy</h3>
+        <b>Software Developer</b><p>I build and maintain the storefront and work on analytics and automation for the e-commerce team.</p></article>
+      <article><small>January — December 2025</small><h3>Wevad Media</h3>
+        <b>Web Developer &amp; SEO Intern</b><p>I built and maintained 15+ WordPress and Shopify websites and improved their search visibility.</p></article>
+      <article><h3>Incrementors Web Solution</h3><b>AI Engineer</b>
+        <p>I connected forms, webhooks and Google Sheets with n8n and Make to automate responses. I also built responsive interfaces in HubSpot and Lovable.</p></article>
+      <details><summary>Education</summary>
+        <p>Master of Computer Applications · Graphic Era University, Dehradun (2024–2026)</p>
+        <p>Bachelor of Computer Applications · Ganpat University, Gujarat (2021–2024)</p>
+        <p>Data Science &amp; Machine Learning internship · YBI Foundation</p>
+      </details>
     </div>
-  </div>
-</section>
-
-<!-- BUILDING TOWARD -->
-<section id="s-building">
-  <div class="sec-head">
-    <div class="sec-title">WHAT I AM BUILDING TOWARD</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="section-lead">
-    <p class="section-intro">This section shows the direction I am growing into: the kind of systems, products, and opportunities I want my skills to move toward.</p>
-    <div class="section-aside">My focus is simple: keep learning, keep building, and keep turning technical knowledge into visible outcomes that people can trust.</div>
-  </div>
-  <div class="mini-metrics">
-    <div class="mini-metric"><div class="mini-value">01</div><div class="mini-label">SYSTEMS MINDSET</div></div>
-    <div class="mini-metric"><div class="mini-value">02</div><div class="mini-label">REAL OUTPUT</div></div>
-    <div class="mini-metric"><div class="mini-value">03</div><div class="mini-label">LONG-TERM GROWTH</div></div>
-  </div>
-  <div class="proof-grid">
-    <div class="proof-card">
-      <div class="proof-kicker">BUILDING</div>
-      <div class="proof-title">USEFUL DIGITAL SYSTEMS</div>
-      <div class="proof-copy">Better websites, e-commerce systems, internal tools, automations, dashboards, and practical AI workflows that solve real problems.</div>
-      <div class="proof-list"><span class="proof-pill">Websites</span><span class="proof-pill">Dashboards</span><span class="proof-pill">Internal Tools</span></div>
+  </section>
+  <section id="services" class="split">
+    <h2>Expertise</h2>
+    <div>
+      <details open><summary>Web development</summary><p>I build Shopify storefronts, product pages and WordPress websites. At House of Sandhya, I also managed the product catalogue and ongoing store updates.</p></details>
+      <details><summary>Workflow automation</summary><p>I use n8n, Make and webhooks to route leads, update spreadsheets and draft email replies.</p></details>
+      <details><summary>Data &amp; reporting</summary><p>I use SQL and Excel to clean data and build sales and operations dashboards in Power BI and Tableau.</p></details>
+      <details><summary>AI &amp; prototyping</summary><p>I use Python and APIs to prototype assistants, content tools and internal apps.</p></details>
     </div>
-    <div class="proof-card">
-      <div class="proof-kicker">DEEPENING</div>
-      <div class="proof-title">TECHNICAL DEPTH</div>
-      <div class="proof-copy">System design thinking, cleaner software architecture, APIs, data workflows, automation logic, and production-grade development habits.</div>
-      <div class="proof-list"><span class="proof-pill">APIs</span><span class="proof-pill">Data Flow</span><span class="proof-pill">Architecture</span></div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-kicker">OPEN TO</div>
-      <div class="proof-title">AMBITIOUS WORK</div>
-      <div class="proof-copy">Interesting products, technical collaborations, strong teams, meaningful business problems, and ideas worth turning into reality.</div>
-      <div class="proof-list"><span class="proof-pill">Products</span><span class="proof-pill">Teams</span><span class="proof-pill">Ideas</span></div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-kicker">LEARNING</div>
-      <div class="proof-title">AI + AUTOMATION PRACTICE</div>
-      <div class="proof-copy">Using AI and workflow tools to reduce repetitive work, create smarter interfaces, and explore how modern software can move faster.</div>
-      <div class="proof-list"><span class="proof-pill">n8n</span><span class="proof-pill">Make</span><span class="proof-pill">AI Tools</span></div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-kicker">STRENGTHENING</div>
-      <div class="proof-title">DATA-DRIVEN THINKING</div>
-      <div class="proof-copy">Turning raw information into dashboards, reports, insights, and practical decisions through Python, SQL, Excel, Power BI, and Tableau.</div>
-      <div class="proof-list"><span class="proof-pill">Python</span><span class="proof-pill">SQL</span><span class="proof-pill">Power BI</span></div>
-    </div>
-    <div class="proof-card">
-      <div class="proof-kicker">BECOMING</div>
-      <div class="proof-title">A RELIABLE BUILDER</div>
-      <div class="proof-copy">Someone who can understand the problem, communicate clearly, execute responsibly, and keep improving until the result feels useful.</div>
-      <div class="proof-list"><span class="proof-pill">Clarity</span><span class="proof-pill">Ownership</span><span class="proof-pill">Delivery</span></div>
-    </div>
-  </div>
-  <div class="wide-note">The direction is not random. Every project, role, and experiment is pushing toward one identity: a person who can understand business needs, think technically, and create working systems that prove capability.</div>
-</section>
-
-<!-- ABOUT -->
-<section id="s-journey">
-  <div class="sec-head">
-    <div class="sec-label">// ABOUT SOURABH</div>
-    <div class="sec-title">BACKGROUND</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="timeline-wrap">
-    <div class="t-item">
-      <div class="t-dot" style="border-color:var(--neon);"></div>
-      <span class="t-type work">CURRENT ROLE</span>
-      <div class="t-meta">MAR 28, 2026 → PRESENT</div>
-      <div class="t-title">Software Developer</div>
-      <div class="t-company">Brown Anatomy</div>
-      <div class="t-desc">Working as a software developer since March 28, 2026, building practical web, data, and automation-oriented solutions. This role strengthens the way I think about real users, clean implementation, useful interfaces, and systems that work outside of theory.</div>
-      <div class="t-pills"><span class="t-pill">Software Development</span><span class="t-pill">Web Apps</span><span class="t-pill">Automation</span><span class="t-pill">Delivery</span></div>
-    </div>
-    <div class="t-item">
-      <div class="t-dot"></div>
-      <span class="t-type edu">EDUCATION</span>
-      <div class="t-meta">2024 → MAY 2026</div>
-      <div class="t-title">Master of Computer Applications (MCA)</div>
-      <div class="t-company">Graphic Era University · Dehradun</div>
-      <div class="t-desc">Completed in May 2026 with coursework focused on AI/ML, data systems, software engineering, and data-driven applications. This gave me the academic base to connect technical concepts with practical products, dashboards, reporting, and AI-assisted tools.</div>
-      <div class="t-pills"><span class="t-pill">AI/ML</span><span class="t-pill">Data Science</span><span class="t-pill">Systems Design</span><span class="t-pill">Research</span></div>
-    </div>
-    <div class="t-item">
-      <div class="t-dot" style="border-color:var(--neon2);"></div>
-      <span class="t-type work">EXPERIENCE</span>
-      <div class="t-meta">JAN 2025 → DEC 2025</div>
-      <div class="t-title">Web Developer & SEO Intern</div>
-      <div class="t-company">Wevad Media</div>
-      <div class="t-desc">Built and maintained 15+ WordPress and Shopify sites, worked across implementation, SEO improvements, and delivery. This period taught me how real websites are structured, optimized, launched, maintained, and judged by measurable results.</div>
-      <div class="t-pills"><span class="t-pill">WordPress</span><span class="t-pill">Shopify</span><span class="t-pill">SEO</span><span class="t-pill">UI/UX</span></div>
-    </div>
-    <div class="t-item">
-      <div class="t-dot" style="border-color:var(--gold);"></div>
-      <span class="t-type work">EXPERIENCE</span>
-      <div class="t-title">AI Engineer</div>
-      <div class="t-company">Incrementors Web Solution Pvt Ltd</div>
-      <div class="t-desc">Designed AI-assisted automation workflows using n8n and Make, integrating forms, Google Sheets, webhooks, and generated responses. Built responsive interfaces in HubSpot and Lovable while learning how fast ideas become useful when execution is disciplined.</div>
-      <div class="t-pills"><span class="t-pill">n8n</span><span class="t-pill">Make.com</span><span class="t-pill">Generative AI</span><span class="t-pill">HubSpot</span><span class="t-pill">Agile</span></div>
-    </div>
-    <div class="t-item">
-      <div class="t-dot" style="border-color:var(--neon3);"></div>
-      <span class="t-type edu">EDUCATION</span>
-      <div class="t-meta">2021 → 2024</div>
-      <div class="t-title">Bachelor of Computer Applications (BCA)</div>
-      <div class="t-company">Ganpat University · Gujarat</div>
-      <div class="t-desc">Built foundations in programming, databases, networking, and software engineering. Completed a Data Science & ML internship with YBI Foundation and started hands-on work with Python, SQL, and ML workflows.</div>
-      <div class="t-pills"><span class="t-pill">Python</span><span class="t-pill">SQL</span><span class="t-pill">Java</span><span class="t-pill">C</span><span class="t-pill">Data Science</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- CAPABILITIES -->
-<section id="s-services">
-  <div class="sec-head">
-    <div class="sec-label">// CAPABILITY MAP</div>
-    <div class="sec-title">WHAT I CAN DO</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-kicker">01</div>
-      <div class="service-title">WEBSITES & DIGITAL PRESENCE</div>
-      <div class="service-copy">I can turn ideas, products, profiles, and businesses into clean responsive websites with structure, clarity, performance awareness, and a polished user experience.</div>
-      <div class="service-list"><span class="service-pill">Landing Pages</span><span class="service-pill">Portfolio Sites</span><span class="service-pill">WordPress</span><span class="service-pill">Shopify</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">02</div>
-      <div class="service-title">AUTOMATION THINKING</div>
-      <div class="service-copy">I look for repeated manual steps and convert them into workflows using forms, Google Sheets, webhooks, email logic, AI responses, and practical no-code/low-code tools.</div>
-      <div class="service-list"><span class="service-pill">n8n</span><span class="service-pill">Make</span><span class="service-pill">Google Sheets</span><span class="service-pill">Webhooks</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">03</div>
-      <div class="service-title">DATA & DASHBOARDS</div>
-      <div class="service-copy">I can clean, organize, analyze, and present data through dashboards and reports that make numbers easier to understand and act on.</div>
-      <div class="service-list"><span class="service-pill">Power BI</span><span class="service-pill">Tableau</span><span class="service-pill">SQL</span><span class="service-pill">Excel</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">04</div>
-      <div class="service-title">AI TOOLS & PROTOTYPES</div>
-      <div class="service-copy">I explore AI as a building material: assistants, content tools, productivity flows, prototypes, and experiments that show how intelligent systems can support real work.</div>
-      <div class="service-list"><span class="service-pill">AI Workflows</span><span class="service-pill">Python</span><span class="service-pill">APIs</span><span class="service-pill">MVPs</span></div>
-    </div>
-  </div>
-  <div class="client-note">My capability comes from a mix of learning, building, testing, improving, and taking responsibility for outcomes. I do not only collect tools; I use them to create things that are clear, useful, and visible as proof.</div>
-</section>
-
-<!-- PRODUCTION WORK -->
-<section id="s-production">
-  <div class="sec-head">
-    <div class="sec-label">// PROOF IN THE REAL WORLD</div>
-    <div class="sec-title">PRODUCTION & PROFESSIONAL WORK</div>
-    <div class="sec-line"></div>
-  </div>
-  <p class="section-intro">Work that exists beyond coursework and experiments: systems, websites, workflows, and responsibilities handled in real operating environments.</p>
-  <div class="work-grid">
-    <div class="work-card featured">
-      <div class="work-meta"><span>CURRENT · 2026 → PRESENT</span><span>PRODUCTION</span></div>
-      <div class="work-title">BROWN ANATOMY</div>
-      <div class="work-subtitle">Software Development & E-commerce Systems</div>
-      <div class="work-copy">Working across production website systems, e-commerce operations, implementation, automation-oriented workflows, analytics, and technical problem solving for an active consumer brand.</div>
-      <div class="work-tags"><span class="work-tag">Software Development</span><span class="work-tag">E-commerce</span><span class="work-tag">Automation</span><span class="work-tag">Operations</span></div>
-      <div class="work-actions"><a class="work-link live" href="https://www.brownanatomy.com/" target="_blank" rel="noopener">LIVE WEBSITE</a></div>
-    </div>
-    <div class="work-card">
-      <div class="work-meta"><span>PRODUCTION BRAND WORK</span><span>END-TO-END</span></div>
-      <div class="work-title">HOUSE OF SANDHYA</div>
-      <div class="work-subtitle">Website Build, E-commerce & Ongoing Management</div>
-      <div class="work-copy">Worked on website and store implementation, catalogue experience, storefront changes, operational maintenance, and day-to-day improvements as business requirements evolved.</div>
-      <div class="work-tags"><span class="work-tag">Website Build</span><span class="work-tag">Shopify</span><span class="work-tag">Catalogue</span><span class="work-tag">Management</span></div>
-      <div class="work-actions"><a class="work-link live" href="https://houseofsandhya.com/" target="_blank" rel="noopener">LIVE WEBSITE</a></div>
-    </div>
-    <div class="work-card">
-      <div class="work-meta"><span>JAN 2025 → DEC 2025</span><span>WEB + SEO</span></div>
-      <div class="work-title">WEVAD MEDIA</div>
-      <div class="work-subtitle">15+ WordPress & Shopify Builds</div>
-      <div class="work-copy">Built and maintained multiple websites, improved SEO hygiene, structured pages, handled content updates, and learned how practical web delivery works under real deadlines.</div>
-      <div class="work-tags"><span class="work-tag">WordPress</span><span class="work-tag">Shopify</span><span class="work-tag">SEO</span><span class="work-tag">UI/UX</span></div>
-    </div>
-    <div class="work-card">
-      <div class="work-meta"><span>AI ENGINEERING</span><span>WORKFLOWS</span></div>
-      <div class="work-title">INCREMENTORS WEB SOLUTION</div>
-      <div class="work-subtitle">AI Automation & Interface Work</div>
-      <div class="work-copy">Designed automation flows using n8n and Make, connected forms, Google Sheets, webhooks, generated responses, and responsive interfaces for practical workflow use cases.</div>
-      <div class="work-tags"><span class="work-tag">n8n</span><span class="work-tag">Make</span><span class="work-tag">Generative AI</span><span class="work-tag">HubSpot</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- BUILD RANGE -->
-<section id="s-skills">
-  <div class="sec-head">
-    <div class="sec-label">// BUILD RANGE</div>
-    <div class="sec-title">WHAT I CAN CREATE</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="services-grid">
-    <div class="service-card">
-      <div class="service-kicker">STARTER</div>
-      <div class="service-title">PROFILE & BRAND WEBSITES</div>
-      <div class="service-copy">Personal profiles, portfolio pages, business websites, creator pages, product pages, and multi-section sites that explain something clearly.</div>
-      <div class="service-list"><span class="service-pill">Landing page</span><span class="service-pill">Multi-section site</span><span class="service-pill">Mobile responsive</span><span class="service-pill">Contact CTA</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">SPRINT</div>
-      <div class="service-title">WORKFLOW AUTOMATIONS</div>
-      <div class="service-copy">Systems that reduce repeated work: form handling, sheet updates, email drafts, lead routing, reminders, webhooks, and AI-assisted responses.</div>
-      <div class="service-list"><span class="service-pill">Workflow map</span><span class="service-pill">n8n / Make</span><span class="service-pill">Sheets</span><span class="service-pill">Webhooks</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">INSIGHT</div>
-      <div class="service-title">DASHBOARDS & REPORTS</div>
-      <div class="service-copy">Clear dashboards and reports for sales, leads, operations, inventory, performance, learning progress, or any area where raw data needs meaning.</div>
-      <div class="service-list"><span class="service-pill">Data cleanup</span><span class="service-pill">KPIs</span><span class="service-pill">Power BI</span><span class="service-pill">Excel / SQL</span></div>
-    </div>
-    <div class="service-card">
-      <div class="service-kicker">MVP</div>
-      <div class="service-title">CUSTOM TOOL PROTOTYPES</div>
-      <div class="service-copy">First usable versions of ideas: catalogue tools, task managers, AI utilities, internal admin tools, dashboards, and proof-of-concept apps.</div>
-      <div class="service-list"><span class="service-pill">Prototype</span><span class="service-pill">Admin flow</span><span class="service-pill">AI assist</span><span class="service-pill">Handoff notes</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- WORK -->
-<section id="s-projects">
-  <div class="sec-head">
-    <div class="sec-label">// BUILD LAB</div>
-    <div class="sec-title">FEATURED PROJECTS</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="site-showcase"></div>
-  <div class="proj-grid">
-    <div class="proj-loading" id="projectsLoading">SYNCING GITHUB PROJECTS...</div>
-  </div>
-  <div class="project-more"><a class="btn btn-glow" href="projects.html">View More &rarr;</a></div>
-</section>
-
-<!-- MINDSET -->
-<section id="s-awards">
-  <div class="sec-head">
-    <div class="sec-label">// HOW I THINK</div>
-    <div class="sec-title">MY WORKING MINDSET</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="section-lead">
-    <p class="section-intro">This is how I approach work when I want people to believe in me: understand clearly, build visibly, take responsibility, and improve through proof.</p>
-    <div class="section-aside">Capability is not only talent. It is how consistently a person can learn, execute, adapt, and make something better than it was before.</div>
-  </div>
-  <div class="process-grid">
-    <div class="process-card"><div class="process-step">01</div><div class="process-title">Understand deeply</div><div class="process-copy">Before building, I try to understand the real problem, the user, the context, and what success should actually look like.</div></div>
-    <div class="process-card"><div class="process-step">02</div><div class="process-title">Break complexity down</div><div class="process-copy">I convert big ideas into pages, flows, features, data fields, integrations, and clear next actions that can actually be built.</div></div>
-    <div class="process-card"><div class="process-step">03</div><div class="process-title">Build visible proof</div><div class="process-copy">I believe people trust capability when they can see real demos, repositories, dashboards, automations, and usable work.</div></div>
-    <div class="process-card"><div class="process-step">04</div><div class="process-title">Keep improving</div><div class="process-copy">I learn by shipping, testing, observing gaps, and making the next version sharper than the last one.</div></div>
-  </div>
-  <div class="mindset-panel">
-    <div class="mindset-box">
-      <div class="mindset-title">HOW I BUILD TRUST</div>
-      <div class="mindset-list">
-        <span>I show real work instead of only making claims.</span>
-        <span>I explain the problem, the process, and the output clearly.</span>
-        <span>I keep learning new tools but connect them to practical outcomes.</span>
-      </div>
-    </div>
-    <div class="mindset-box">
-      <div class="mindset-title">WHAT I AM IMPROVING NEXT</div>
-      <div class="mindset-list">
-        <span>Stronger production architecture and scalable app structure.</span>
-        <span>Cleaner dashboards, better analytics, and deeper data storytelling.</span>
-        <span>More AI-assisted workflows that save time and create measurable value.</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="s-contact">
-  <div class="sec-head">
-    <div class="sec-label">// CONNECT</div>
-    <div class="sec-title">CONTACT</div>
-    <div class="sec-line"></div>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-left">
-      <div class="c-row"><div class="c-ico">@</div><div><div class="c-lbl">EMAIL</div><div class="c-val">sourabhsingh0142003&#64;gmail&#46;com</div></div></div>
-      <div class="c-row"><div class="c-ico">#</div><div><div class="c-lbl">PHONE</div><div class="c-val">+91 7863000435</div></div></div>
-      <div class="c-row"><div class="c-ico">in</div><div><div class="c-lbl">LINKEDIN</div><div class="c-val">sourabh-singh-95145221b</div></div></div>
-      <div class="c-row"><div class="c-ico">gh</div><div><div class="c-lbl">GITHUB</div><div class="c-val">github.com/Sourabh1975</div></div></div>
-      <div class="c-row"><div class="c-ico">⌖</div><div><div class="c-lbl">LOCATION</div><div class="c-val">Dehradun, Uttarakhand, India</div></div></div>
-    </div>
-    <div class="contact-form-wrap">
-      <div class="contact-card-title">PERSONAL SNAPSHOT</div>
-      <p class="contact-card-copy">If you want to know Sourabh Singh, start here: my journey, my skills, my proof of work, and the direction I am building toward. For technology, ideas, opportunities, collaborations, or meaningful conversations, reach out.</p>
-      <div class="contact-actions">
-        <a class="contact-action primary" href="mailto:sourabhsingh0142003@gmail.com">CONTACT ME</a>
-        <a class="contact-action" href="https://github.com/Sourabh1975" target="_blank" rel="noopener">GITHUB</a>
-        <a class="contact-action" href="https://www.linkedin.com/in/sourabh-singh-95145221b" target="_blank" rel="noopener">LINKEDIN</a>
-      </div>
-    </div>
-  </div>
-</section>
-
+  </section>
+  <footer id="contact">
+    <h2>Get in <em>touch</em><span>.</span></h2>
+    <a href="mailto:sourabhsingh0142003@gmail.com">sourabhsingh0142003@gmail.com ↗</a>
+    <a href="tel:+917863000435">+91 78630 00435</a>
+    <div class="heading"><small>© Sourabh Singh</small><a href="#home">Back to top ↑</a></div>
+  </footer>
+</main>
 <script>
-const canvas = document.getElementById('canvas-bg');
-const ctx = canvas.getContext('2d');
-let W, H, dots=[], mouse={x:-999,y:-999};
-const N=80, CONN=120, MOUSE_R=140;
-
-function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
-resize();
-window.addEventListener('resize',resize);
-window.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;});
-
-for(let i=0;i<N;i++) dots.push({x:Math.random()*1400,y:Math.random()*900,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18});
-
-function draw(){
-  ctx.clearRect(0,0,W,H);
-  dots.forEach(d=>{
-    d.x+=d.vx; d.y+=d.vy;
-    if(d.x<0||d.x>1400)d.vx*=-1;
-    if(d.y<0||d.y>900)d.vy*=-1;
-    const dx=d.x-mouse.x, dy=d.y-mouse.y;
-    const dist=Math.sqrt(dx*dx+dy*dy);
-    const isNear=dist<MOUSE_R;
-    ctx.beginPath();
-    ctx.arc(d.x,d.y,isNear?2.5:1.5,0,Math.PI*2);
-    ctx.fillStyle=isNear?'rgba(0,229,255,0.7)':'rgba(0,229,255,0.25)';
-    ctx.fill();
-  });
-  for(let i=0;i<dots.length;i++){
-    for(let j=i+1;j<dots.length;j++){
-      const dx=dots[i].x-dots[j].x, dy=dots[i].y-dots[j].y;
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<CONN){
-        const alpha=(1-d/CONN)*0.12;
-        ctx.beginPath();
-        ctx.moveTo(dots[i].x,dots[i].y);
-        ctx.lineTo(dots[j].x,dots[j].y);
-        ctx.strokeStyle=`rgba(0,229,255,${alpha})`;
-        ctx.lineWidth=0.5;
-        ctx.stroke();
-      }
-    }
-  }
-  requestAnimationFrame(draw);
-}
-draw();
-
-window.toggleMenu=function(){
-  const nav=document.getElementById('navLinks');
-  const ham=document.getElementById('hamburger');
-  nav.classList.toggle('open');
-  ham.classList.toggle('open');
-}
-
-const SECTION_ORDER=['home','building','services','skills','production','projects','awards','journey','contact'];
-const NAV_MAP={home:0,building:1,services:2,production:3,projects:4,awards:5,journey:6,contact:7};
+const menu=document.querySelector('.menu');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+document.querySelector('nav').onclick=()=>menu.setAttribute('aria-expanded','false');
+document.addEventListener('keydown',e=>{if(e.key==='Escape') menu.setAttribute('aria-expanded','false')});
+const clock=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+function showTime(){document.querySelector('#time').textContent=clock.format(new Date())+' IST'}
+showTime();
+setInterval(showTime,10000);
+const aliases={building:'services',skills:'services',production:'projects',awards:'journey'};
+const destination=aliases[location.hash.slice(1)];
+if(destination) location.replace('#'+destination);
 const themeToggle=document.getElementById('themeToggle');
 function applyTheme(theme){
   document.body.dataset.theme=theme;
@@ -475,73 +125,6 @@ if(themeToggle){
     applyTheme(next);
   });
 }
-// Paste your public profile image URL here when ready.
-const PROFILE_IMAGE_URL='assets/profile-photo.png';
-const profilePhoto=document.getElementById('profilePhoto');
-const profilePhotoWrap=document.getElementById('profilePhotoWrap');
-function setProfilePhoto(src){
-  if(!profilePhoto || !profilePhotoWrap) return;
-  if(src){
-    profilePhoto.src=src;
-    profilePhotoWrap.classList.add('has-photo');
-  }else{
-    profilePhoto.removeAttribute('src');
-    profilePhotoWrap.classList.remove('has-photo');
-  }
-}
-setProfilePhoto(PROFILE_IMAGE_URL);
-SECTION_ORDER.forEach(id=>{
-  const section=document.getElementById('s-'+id);
-  if(section) document.body.appendChild(section);
-});
-
-let activeSectionId='';
-let ticking=false;
-function setActiveNav(id,updateHash=false){
-  const links=document.querySelectorAll('.nav-link');
-  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
-  if(NAV_MAP[id]!==undefined&&links[NAV_MAP[id]]) links[NAV_MAP[id]].classList.add('active');
-  if(updateHash && window.location.hash!==`#${id}`) history.replaceState(null,'',`#${id}`);
-}
-
-window.go=function(id,syncHash=true){
-  const sec=document.getElementById('s-'+id);
-  activeSectionId=id;
-  setActiveNav(id,syncHash);
-  document.getElementById('navLinks').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
-  if(sec) sec.scrollIntoView({behavior:'smooth',block:'start'});
-}
-const initialSection=(window.location.hash||'#home').replace('#','');
-go(SECTION_ORDER.includes(initialSection)?initialSection:'home',false);
-window.addEventListener('hashchange',()=>{
-  const id=(window.location.hash||'#home').replace('#','');
-  if(SECTION_ORDER.includes(id)) go(id,false);
-});
-
-function updateActiveSection(){
-  const probeY=window.scrollY+Math.min(window.innerHeight*0.38,260);
-  let current=SECTION_ORDER[0];
-  SECTION_ORDER.forEach(id=>{
-    const section=document.getElementById('s-'+id);
-    if(section && section.offsetTop<=probeY) current=id;
-  });
-  if(current!==activeSectionId){
-    activeSectionId=current;
-    setActiveNav(current,true);
-  }
-  ticking=false;
-}
-window.addEventListener('scroll',()=>{
-  if(!ticking){
-    requestAnimationFrame(updateActiveSection);
-    ticking=true;
-  }
-},{passive:true});
-window.addEventListener('resize',updateActiveSection);
-updateActiveSection();
-
-
 </script>
 <script src="projects.js"></script>
 </body>
