@@ -98,3 +98,4 @@ h3{margin-top:15px}
 :root{scroll-behavior:auto}
 .site-preview img{animation:none}
 }
+.intro strong{color:var(--ink);font-weight:700}
